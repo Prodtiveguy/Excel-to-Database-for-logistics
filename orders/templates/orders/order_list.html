@@ -1,0 +1,22 @@
+<h1>Orders</h1>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Order number</th>
+    <th>Customer</th>
+    <th>Destination</th>
+    <th>Delivery Date</th>
+    <th>Delivered</th>
+
+  </tr>
+
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.order_number }}</td>
+    <td>{{ order.customer_name }}</td>
+    <td>{{ order.destination }}</td>
+    <td>{{ order.delivery_date }}</td>
+    <td>{{ order.delivered }}</td>   
+  </tr>
+  {% endfor %}
+</table>
