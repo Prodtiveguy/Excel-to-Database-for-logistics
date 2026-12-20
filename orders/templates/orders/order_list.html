@@ -16,7 +16,22 @@
     <td>{{ order.customer_name }}</td>
     <td>{{ order.destination }}</td>
     <td>{{ order.delivery_date }}</td>
-    <td>{{ order.delivered }}</td>   
+    <td>  
+    {% if order.delivered %}
+      Delivered
+    <form method="post" action="/orders/{{ order.pk }}/undo/">
+      {% csrf_token %}
+      <button>Undo</button>
+    </form>
+    {% else %}
+      Pending
+    <form method="post" action="/orders/{{ order.pk }}/deliver/">
+      {% csrf_token %}
+      <button>Mark as delivered</button>
+    </form>
+    
+    {% endif %}
+    </td>
   </tr>
   {% endfor %}
 </table>

@@ -16,10 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from orders.views import order_list
+from orders.views import order_list, mark_delivered
+from orders.views import mark_pending 
 
 urlpatterns = [
-    path('admin/', admin.site.urls), path("orders/", order_list),
+    path('admin/', admin.site.urls), path("orders/", order_list),path("orders/<int:pk>/deliver/", mark_delivered),path("orders/<int:pk>/undo/", mark_pending),
 ]
 
 
