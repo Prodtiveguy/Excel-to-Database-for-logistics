@@ -15,7 +15,7 @@
     <td>{{ order.order_number }}</td>
     <td>{{ order.customer_name }}</td>
     <td>{{ order.destination }}</td>
-    <td>{{ order.delivery_date }}</td>
+    <td>{{ order.delivery_date|default:"----" }}</td>
     <td>  
     {% if order.delivered %}
       Delivered

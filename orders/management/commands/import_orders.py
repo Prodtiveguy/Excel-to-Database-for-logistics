@@ -17,7 +17,7 @@ class Command(BaseCommand):
                 delivery_date = delivery_date.date()
 
 
-            Order.objects.get_or_create(
+            order, created = Order.objects.get_or_create(
                 order_number = str(order_number),
                 defaults={
                     "customer_name": customer,
@@ -25,4 +25,10 @@ class Command(BaseCommand):
                     "delivery_date": delivery_date,
                 },
             )
-            self.stdout.write(f"Imported {order_number}")
+            if created: 
+                self.stdout.write(f"Imported {order_number}")
+            else:
+                self.stdout.write(f"Skipped {order_number} (already exists.)")
+        
+
+                

@@ -12,4 +12,9 @@ class Order(models.Model):
 
     def __str__(self):
         return f"{self.order_number} - {self.customer_name}" 
+
+class OrderHistory(models.Model):
+    order  = models.ForeignKey(Order, on_delete= models.CASCADE)
+    event = models.CharField(max_length= 50)
+    created_at = models.DateTimeField(auto_now_add=True)
     
